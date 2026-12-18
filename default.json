@@ -1,0 +1,62 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared dependency update policy. Patch and minor updates and lockfile refreshes merge themselves after a waiting period and green checks; major versions, 0.x packages and GitHub Actions wait for a person.",
+  "extends": ["config:recommended"],
+  "timezone": "America/New_York",
+  "schedule": ["* * * * 1"],
+  "updateNotScheduled": false,
+  "automergeSchedule": ["* 8-17 * * 1-4"],
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "prHourlyLimit": 4,
+  "prConcurrentLimit": 8,
+  "minimumReleaseAge": "7 days",
+  "minimumReleaseAgePackageManagerSync": true,
+  "internalChecksFilter": "strict",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* * * * 1"],
+    "automerge": true
+  },
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": "3 days",
+    "labels": ["security"]
+  },
+  "packageRules": [
+    {
+      "description": "Runtime dependencies, patch and minor, 1.0+: one PR per repo per week, merged by Renovate when every check passes",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^0/",
+      "groupName": "weekly runtime updates",
+      "automerge": true
+    },
+    {
+      "description": "Development tools, patch and minor, 1.0+: a separate weekly PR so a broken build tool does not hold back runtime fixes",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchDepTypes": ["devDependencies"],
+      "matchCurrentVersion": "!/^0/",
+      "groupName": "weekly dev-tool updates",
+      "automerge": true
+    },
+    {
+      "description": "0.x packages may break on any bump, so their updates get a PR but never merge themselves",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "/^0/",
+      "groupName": "weekly 0.x updates",
+      "automerge": false
+    },
+    {
+      "description": "Major versions open a PR only after approval on the Dependency Dashboard, and never merge themselves",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Changes under .github/ get full review, so GitHub Actions updates never merge themselves",
+      "matchManagers": ["github-actions"],
+      "groupName": "github actions",
+      "automerge": false
+    }
+  ]
+}
