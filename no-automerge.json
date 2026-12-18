@@ -1,10 +1,19 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Opt-out for high-risk repos: Renovate opens PRs on the shared schedule, and a person merges every one. Extend it after the default preset.",
+  "automerge": false,
+  "lockFileMaintenance": {
+    "automerge": false
+  },
   "packageRules": [
     {
-      "description": "Nothing in this repo merges itself",
+      "description": "Nothing in this repo merges itself: every package",
       "matchPackageNames": ["*"],
+      "automerge": false
+    },
+    {
+      "description": "Nothing in this repo merges itself: every update type, including lockfile refreshes, which carry no package name",
+      "matchUpdateTypes": ["major", "minor", "patch", "pin", "pinDigest", "digest", "lockFileMaintenance", "lockfileUpdate", "rollback", "bump", "replacement"],
       "automerge": false
     }
   ]
