@@ -12,6 +12,9 @@
   "prConcurrentLimit": 8,
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgePackageManagerSync": true,
+  "constraints": {
+    "npm": ">=11.10.0 <12"
+  },
   "internalChecksFilter": "strict",
   "lockFileMaintenance": {
     "enabled": true,
