@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Opt-out for high-risk repos: Renovate opens PRs on the shared schedule, and a person merges every one. Extend it after the default preset.",
   "automerge": false,
+  "updateNotScheduled": false,
   "lockFileMaintenance": {
     "automerge": false
   },

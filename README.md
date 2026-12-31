@@ -40,5 +40,7 @@ A repository where every change needs a person's review extends the opt-out afte
 | Security fixes | Own PR after a 3-day wait; patch and minor merge themselves |
 
 Every new version waits 7 days after release before Renovate offers it. PRs open on Mondays (security fixes any day) and
-merge Monday to Thursday, 8 AM to 6 PM Eastern. Renovate never merges a repository with no checks,
+merge Monday to Thursday, 8 AM to 6 PM Eastern. An open PR that merges itself
+can pick up newer versions on any day. One that waits for a person changes only on Mondays, so it
+stays as reviewed. Renovate never merges a repository with no checks,
 and never merges a branch that anyone else has pushed to.
