@@ -4,7 +4,6 @@
   "extends": ["config:recommended"],
   "timezone": "America/New_York",
   "schedule": ["* * * * 1"],
-  "updateNotScheduled": false,
   "automergeSchedule": ["* 8-17 * * 1-4"],
   "automergeType": "pr",
   "platformAutomerge": false,
