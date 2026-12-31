@@ -52,19 +52,22 @@
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "/^0/",
       "groupName": "weekly 0.x updates",
-      "automerge": false
+      "automerge": false,
+      "updateNotScheduled": false
     },
     {
       "description": "Major versions open a PR only after approval on the Dependency Dashboard, and never merge themselves",
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true,
-      "automerge": false
+      "automerge": false,
+      "updateNotScheduled": false
     },
     {
       "description": "Changes under .github/ get full review, so GitHub Actions updates never merge themselves",
       "matchManagers": ["github-actions"],
       "groupName": "github actions",
-      "automerge": false
+      "automerge": false,
+      "updateNotScheduled": false
     }
   ]
 }
